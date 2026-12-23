@@ -1,0 +1,1931 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- Google tag (gtag.js) -->
+<script async src="https://googletagmanager.com"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-M3CT0J3Q57');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحدي العقول - التحدي المستحيل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: radial-gradient(circle at top right, #1e1b4b, #090d16 55%, #020617 100%);
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --card-border: rgba(255, 255, 255, 0.13);
+            --text-main: #ffffff;
+            --text-muted: #cbd5e1;
+            --accent: #38bdf8;
+            --easy: #10b981;
+            --hard: #f59e0b;
+            --impossible: #ef4444;
+            --correct: #10b981;
+            --correct-bg: rgba(16, 185, 129, 0.24);
+            --wrong: #ef4444;
+            --wrong-bg: rgba(239, 68, 68, 0.24);
+            --whatsapp: #25D366;
+            --whatsapp-hover: #1ebe57;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+      
+        body {
+            font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 12px;
+            overflow-x: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 560px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            flex: 1;
+        }
+
+        /* مساحات الإعلانات: فارغة ومخفية تماماً حتى وضع كود الإعلان بداخلها */
+        .ad-slot {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .ad-slot:empty {
+            display: none;
+        }
+
+        /* البطاقة الرئيسية */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 26px;
+            padding: 22px 18px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+            animation: fadeIn 0.35s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* رأس الصفحة */
+        .header-brand {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 68px;
+            height: 68px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, #38bdf8, #8b5cf6, #ec4899);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            box-shadow: 0 12px 28px rgba(139, 92, 246, 0.35);
+        }
+
+        .header-brand h1 {
+            font-size: 1.9rem;
+            font-weight: 900;
+            margin-bottom: 4px;
+            background: linear-gradient(to left, #ffffff, #7dd3fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .bank-badge {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.14);
+            color: #7dd3fc;
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 3px 12px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+        }
+
+        .header-brand p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* اختيار مستوى الصعوبة */
+        .difficulty-wrapper {
+            margin-bottom: 18px;
+        }
+
+        .section-label {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            display: block;
+            text-align: center;
+        }
+
+        .difficulty-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 6px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .diff-btn {
+            background: transparent;
+            border: 1.5px solid transparent;
+            border-radius: 12px;
+            padding: 10px 6px;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+            touch-action: manipulation;
+        }
+
+        .diff-btn.active[data-diff="easy"] {
+            background: rgba(16, 185, 129, 0.2);
+            border-color: var(--easy);
+            color: #6ee7b7;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.22);
+        }
+
+        .diff-btn.active[data-diff="hard"] {
+            background: rgba(245, 158, 11, 0.2);
+            border-color: var(--hard);
+            color: #fcd34d;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.22);
+        }
+
+        .diff-btn.active[data-diff="impossible"] {
+            background: rgba(239, 68, 68, 0.24);
+            border-color: var(--impossible);
+            color: #fca5a5;
+            box-shadow: 0 4px 18px rgba(239, 68, 68, 0.35);
+        }
+
+        .diff-hint {
+            text-align: center;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            min-height: 20px;
+            font-weight: 700;
+        }
+
+        /* الأقسام */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 11px;
+        }
+
+        @media (min-width: 440px) {
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .category-btn {
+            background: rgba(255, 255, 255, 0.055);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 18px;
+            padding: 18px 14px;
+            color: var(--text-main);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 7px;
+            transition: all 0.22s ease;
+            font-family: inherit;
+            touch-action: manipulation;
+        }
+
+        .category-btn:hover, .category-btn:active {
+            transform: translateY(-3px);
+            background: rgba(56, 189, 248, 0.15);
+            border-color: var(--accent);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .cat-icon {
+            font-size: 2.15rem;
+            line-height: 1;
+        }
+
+        .cat-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+        }
+
+        .cat-meta {
+            font-size: 0.75rem;
+            color: #bae6fd;
+            background: rgba(56, 189, 248, 0.12);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .home-footer-tools {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tool-btn {
+            background: rgba(255, 255, 255, 0.08);
+            color: #e2e8f0;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.77rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* شاشة اللعب */
+        .hidden {
+            display: none !important;
+        }
+
+        .quiz-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 11px;
+            border-radius: 11px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .diff-indicator {
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 0.76rem;
+            font-weight: 800;
+        }
+
+        .diff-indicator.easy { background: rgba(16,185,129,0.2); color: #6ee7b7; }
+        .diff-indicator.hard { background: rgba(245,158,11,0.2); color: #fcd34d; }
+        .diff-indicator.impossible { background: rgba(239,68,68,0.25); color: #fca5a5; }
+
+        .top-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sound-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 5px 9px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .exit-btn {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .timer-section {
+            margin-bottom: 16px;
+        }
+
+        .timer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.86rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .timer-count {
+            color: var(--accent);
+            font-size: 0.98rem;
+        }
+
+        .timer-count.danger {
+            color: var(--wrong);
+            animation: pulse 0.6s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.12); }
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 100%;
+            background: linear-gradient(90deg, #38bdf8, #8b5cf6);
+            border-radius: 99px;
+            transition: width 1s linear, background 0.3s ease;
+        }
+
+        .progress-fill.warning {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+        }
+
+        .progress-fill.danger {
+            background: linear-gradient(90deg, #ef4444, #f87171);
+        }
+
+        .question-box {
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 20px 15px;
+            margin-bottom: 16px;
+            min-height: 112px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 800;
+            line-height: 1.65;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 13px 15px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: right;
+            transition: all 0.2s ease;
+            touch-action: manipulation;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.13);
+            border-color: var(--accent);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 9px;
+            background: rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.88rem;
+            font-weight: 800;
+        }
+
+        .option-btn.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct);
+            box-shadow: 0 0 18px rgba(16, 185, 129, 0.32);
+        }
+
+        .option-btn.correct .option-letter {
+            background: var(--correct);
+        }
+
+        .option-btn.wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong);
+            animation: shake 0.35s ease;
+        }
+
+        .option-btn.wrong .option-letter {
+            background: var(--wrong);
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(6px); }
+            75% { transform: translateX(-6px); }
+        }
+
+        .status-msg {
+            text-align: center;
+            margin-top: 12px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            min-height: 22px;
+        }
+
+        /* شاشة النتيجة */
+        .result-card {
+            text-align: center;
+        }
+
+        .result-emoji {
+            font-size: 3.8rem;
+            margin-bottom: 8px;
+            animation: bounceIn 0.6s ease;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.4); opacity: 0; }
+            60% { transform: scale(1.15); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .result-title {
+            font-size: 1.55rem;
+            font-weight: 900;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .result-category {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 18px;
+        }
+
+        .score-circle {
+            width: 132px;
+            height: 132px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(139, 92, 246, 0.2));
+            border: 4px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 32px rgba(56, 189, 248, 0.25);
+        }
+
+        .score-num {
+            font-size: 2.6rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .score-total {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .result-desc {
+            font-size: 0.96rem;
+            color: var(--text-muted);
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 15px 18px;
+            border-radius: 15px;
+            border: none;
+            font-family: inherit;
+            font-size: 1.02rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: transform 0.18s ease;
+            touch-action: manipulation;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--whatsapp-hover);
+        }
+
+        .btn-replay {
+            background: linear-gradient(135deg, #38bdf8, #6366f1);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: #10b981;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s ease;
+            text-align: center;
+            width: max-content;
+            max-width: 90vw;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.42);
+            padding: 4px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- مساحة الإعلان العلوية: ضع كود الإعلان داخل الوسم التالي عند الحاجة -->
+        <div class="ad-slot" id="top-ad-slot"></div>
+
+        <!-- ========================================== -->
+        <!-- 1. الشاشة الرئيسية                         -->
+        <!-- ========================================== -->
+        <section id="home-screen" class="card">
+            <div class="header-brand">
+                <div class="logo-badge">🧠</div>
+                <h1>تحدي العقول</h1>
+                <div class="bank-badge">⚡ محرك ذكي يولّد آلاف الأسئلة المتجددة بلا تكرار</div>
+                <p>اختر مستوى الصعوبة ثم ادخل التحدي! في كل مرة تحدث الموقع تنتظرك أسئلة جديدة تماماً.</p>
+            </div>
+
+            <div class="difficulty-wrapper">
+                <span class="section-label">اختر مستوى الصعوبة:</span>
+                <div class="difficulty-tabs">
+                    <button class="diff-btn" data-diff="easy" onclick="setDifficulty('easy')">
+                        <span>🟢 سهل</span>
+                    </button>
+                    <button class="diff-btn active" data-diff="hard" onclick="setDifficulty('hard')">
+                        <span>🟠 صعب</span>
+                    </button>
+                    <button class="diff-btn" data-diff="impossible" onclick="setDifficulty('impossible')">
+                        <span>🔴 صعب جداً</span>
+                    </button>
+                </div>
+                <div class="diff-hint" id="diff-hint" style="color: #fcd34d;">للمثقفين والأذكياء — تحدٍ قوي ومتوازن</div>
+            </div>
+
+            <div class="categories-grid">
+                <button class="category-btn" onclick="startQuiz('general')">
+                    <span class="cat-icon">🌍</span>
+                    <span class="cat-title">معلومات عامة وثقافة</span>
+                    <span class="cat-meta">آلاف التوليفات والحقائق</span>
+                </button>
+
+                <button class="category-btn" onclick="startQuiz('riddles')">
+                    <span class="cat-icon">🧩</span>
+                    <span class="cat-title">ألغاز وذكاء</span>
+                    <span class="cat-meta">توليد لا نهائي للألغاز</span>
+                </button>
+
+                <button class="category-btn" onclick="startQuiz('football')">
+                    <span class="cat-icon">⚽</span>
+                    <span class="cat-title">تحدي كرة القدم</span>
+                    <span class="cat-meta">أرشيف عالمي حتى 2026</span>
+                </button>
+
+                <button class="category-btn" onclick="startQuiz('religious')">
+                    <span class="cat-icon">🕌</span>
+                    <span class="cat-title">معلومات دينية وتاريخية</span>
+                    <span class="cat-meta">علوم القرآن والتاريخ</span>
+                </button>
+            </div>
+
+            <div class="home-footer-tools">
+                <span id="played-counter">📊 أسئلة لعبتها: 0</span>
+                <button class="tool-btn" onclick="resetHistory()">🔄 تصفير سجل الأسئلة</button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 2. شاشة اللعب                              -->
+        <!-- ========================================== -->
+        <section id="quiz-screen" class="card hidden">
+            <div class="quiz-top-bar">
+                <span class="pill" id="question-counter">السؤال 1 من 10</span>
+                <span class="pill" id="score-counter">⭐ 0</span>
+                <span class="diff-indicator hard" id="quiz-diff-badge">🟠 صعب</span>
+                <div class="top-controls">
+                    <button class="sound-btn" id="sound-toggle-btn" onclick="toggleSound()">🔊</button>
+                    <button class="exit-btn" onclick="goHome()">خروج</button>
+                </div>
+            </div>
+
+            <div class="timer-section">
+                <div class="timer-header">
+                    <span id="current-category-name">القسم</span>
+                    <span class="timer-count" id="timer-text">15 ثانية</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progress-bar"></div>
+                </div>
+            </div>
+
+            <div class="question-box">
+                <h2 class="question-text" id="question-text">جاري تجهيز الأسئلة...</h2>
+            </div>
+
+            <div class="options-list" id="options-container"></div>
+            <div class="status-msg" id="status-msg"></div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3. شاشة النتيجة                            -->
+        <!-- ========================================== -->
+        <section id="result-screen" class="card result-card hidden">
+            <div class="result-emoji" id="result-emoji">🏆</div>
+            <h2 class="result-title" id="result-title">عبقري العقول!</h2>
+            <p class="result-category" id="result-category-label">القسم • المستوى</p>
+
+            <div class="score-circle">
+                <span class="score-num" id="final-score">10</span>
+                <span class="score-total">من 10</span>
+            </div>
+
+            <p class="result-desc" id="result-desc">أداء مذهل!</p>
+
+            <div class="action-buttons">
+                <button class="btn-primary btn-whatsapp" onclick="shareOnWhatsApp()">
+                    <span>📲 تحدي أصدقائك على واتساب</span>
+                </button>
+                <button class="btn-primary btn-replay" onclick="replayCurrentCategory()">
+                    <span>🔄 العب مرة أخرى (10 أسئلة جديدة)</span>
+                </button>
+                <button class="btn-primary btn-secondary" onclick="goHome()">
+                    <span>🏠 تغيير القسم أو الصعوبة</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- مساحة الإعلان السفلية: ضع كود الإعلان داخل الوسم التالي عند الحاجة -->
+        <div class="ad-slot hidden" id="bottom-ad-slot"></div>
+
+        <footer>
+            تحدي العقول &copy; 2026
+        </footer>
+    </div>
+
+    <div id="toast" class="toast">تم النسخ بنجاح!</div>
+
+    <script>
+        // =========================================================================
+        // 1. قواعد البيانات المنظمة لتوليد آلاف الأسئلة بدقة 100%
+        // =========================================================================
+
+        // [الدولة, العاصمة, العملة, القارة, المستوى]
+        const countriesDB = [
+            ["مصر", "القاهرة", "الجنيه المصري", "أفريقيا", "easy"],
+            ["السعودية", "الرياض", "الريال السعودي", "آسيا", "easy"],
+            ["المغرب", "الرباط", "الدرهم المغربي", "أفريقيا", "easy"],
+            ["فرنسا", "باريس", "اليورو", "أوروبا", "easy"],
+            ["اليابان", "طوكيو", "الين الياباني", "آسيا", "easy"],
+            ["المملكة المتحدة", "لندن", "الجنيه الإسترليني", "أوروبا", "easy"],
+            ["إيطاليا", "روما", "اليورو", "أوروبا", "easy"],
+            ["البرازيل", "برازيليا", "الريال البرازيلي", "أمريكا الجنوبية", "easy"],
+            ["الصين", "بكين", "اليوان الصيني", "آسيا", "easy"],
+            ["الهند", "نيودلهي", "الروبية الهندية", "آسيا", "easy"],
+            ["أستراليا", "كانبرا", "الدولار الأسترالي", "أوقيانوسيا", "hard"],
+            ["كندا", "أوتاوا", "الدولار الكندي", "أمريكا الشمالية", "hard"],
+            ["سويسرا", "برن", "الفرنك السويسري", "أوروبا", "hard"],
+            ["كوريا الجنوبية", "سول", "الوون الكوري", "آسيا", "hard"],
+            ["بولندا", "وارسو", "الزلوتي", "أوروبا", "hard"],
+            ["المجر", "بودابست", "الفورنت", "أوروبا", "hard"],
+            ["السويد", "ستوكهولم", "الكرونة السويدية", "أوروبا", "hard"],
+            ["النرويج", "أوسلو", "الكرونة النرويجية", "أوروبا", "hard"],
+            ["تركيا", "أنقرة", "الليرة التركية", "آسيا", "hard"],
+            ["الأرجنتين", "بوينس آيرس", "البيزو الأرجنتيني", "أمريكا الجنوبية", "hard"],
+            ["جنوب أفريقيا", "بريتوريا", "الراند", "أفريقيا", "hard"],
+            ["تايلاند", "بانكوك", "الباهت", "آسيا", "hard"],
+            ["ميانمار", "نايبيداو", "الكيات", "آسيا", "impossible"],
+            ["بالاو", "نغيرولمود", "الدولار الأمريكي", "أوقيانوسيا", "impossible"],
+            ["بوتان", "تيمفو", "النغولتروم", "آسيا", "impossible"],
+            ["منغوليا", "أولان باتور", "التوغروغ", "آسيا", "impossible"],
+            ["لاوس", "فيينتيان", "الكيب", "آسيا", "impossible"],
+            ["فيتنام", "هانوي", "الدونغ", "آسيا", "impossible"],
+            ["بليز", "بلموبان", "الدولار البليزي", "أمريكا الشمالية", "impossible"],
+            ["سورينام", "باراماريبو", "الدولار السورينامي", "أمريكا الجنوبية", "impossible"],
+            ["كازاخستان", "أستانا", "التينغ", "آسيا", "impossible"],
+            ["أوزبكستان", "طشقند", "السوم الأوزبكي", "آسيا", "impossible"],
+            ["بوروندي", "غيتيغا", "الفرنك البوروندي", "أفريقيا", "impossible"],
+            ["تنزانيا", "دودوما", "الشلن التنزاني", "أفريقيا", "impossible"],
+            ["نيجيريا", "أبوجا", "النيرة", "أفريقيا", "impossible"],
+            ["ساحل العاج", "ياموسوكرو", "فرنك غرب أفريقيا", "أفريقيا", "impossible"],
+            ["أذربيجان", "باكو", "المانات الأذربيجاني", "آسيا", "impossible"],
+            ["رومانيا", "بوخارست", "الليو الروماني", "أوروبا", "impossible"],
+            ["بلغاريا", "صوفيا", "الليف البلغاري", "أوروبا", "impossible"],
+            ["أيسلندا", "ريكيافيك", "الكرونة الأيسلندية", "أوروبا", "impossible"]
+        ];
+
+        // [العنصر, الرمز, العدد الذري, المستوى]
+        const elementsDB = [
+            ["الهيدروجين", "H", 1, "easy"], ["الهيليوم", "He", 2, "easy"], ["الكربون", "C", 6, "easy"],
+            ["النيتروجين", "N", 7, "easy"], ["الأكسجين", "O", 8, "easy"], ["الصوديوم", "Na", 11, "easy"],
+            ["الحديد", "Fe", 26, "easy"], ["النحاس", "Cu", 29, "easy"], ["الفضة", "Ag", 47, "easy"],
+            ["الذهب", "Au", 79, "easy"],
+            ["البوتاسيوم", "K", 19, "hard"], ["الكالسيوم", "Ca", 20, "hard"], ["التيتانيوم", "Ti", 22, "hard"],
+            ["الكروم", "Cr", 24, "hard"], ["النيكل", "Ni", 28, "hard"], ["الزنك", "Zn", 30, "hard"],
+            ["القصدير", "Sn", 50, "hard"], ["اليود", "I", 53, "hard"], ["الزئبق", "Hg", 80, "hard"],
+            ["الرصاص", "Pb", 82, "hard"],
+            ["البريليوم", "Be", 4, "impossible"], ["البورون", "B", 5, "impossible"], ["الفلور", "F", 9, "impossible"],
+            ["المغنيسيوم", "Mg", 12, "impossible"], ["الفسفور", "P", 15, "impossible"], ["الكلور", "Cl", 17, "impossible"],
+            ["المنغنيز", "Mn", 25, "impossible"], ["الكوبالت", "Co", 27, "impossible"], ["الزرنيخ", "As", 33, "impossible"],
+            ["السيلينيوم", "Se", 34, "impossible"], ["البروم", "Br", 35, "impossible"], ["الروبيديوم", "Rb", 37, "impossible"],
+            ["الموليبدينوم", "Mo", 42, "impossible"], ["البلاديوم", "Pd", 46, "impossible"], ["الأنتيمون", "Sb", 51, "impossible"],
+            ["الباريوم", "Ba", 56, "impossible"], ["التنغستن", "W", 74, "impossible"], ["الأوزميوم", "Os", 76, "impossible"],
+            ["البلاتين", "Pt", 78, "impossible"], ["اليورانيوم", "U", 92, "impossible"]
+        ];
+
+        // قمم جبلية [الاسم, الارتفاع بالمتر]
+        const mountainsDB = [
+            ["قمة إيفرست", 8849], ["قمة كيه 2 (K2)", 8611], ["كانغشينجونغا", 8586], ["جبل لوتسي", 8516],
+            ["جبل ماكالو", 8485], ["تشو أويو", 8188], ["دهاولاغيري", 8167], ["ماناسلو", 8163],
+            ["نانغا باربات", 8126], ["أنابورنا", 8091], ["أكونكاغوا", 6961], ["دينالي", 6190],
+            ["كليمنجارو", 5895], ["إلبروس", 5642], ["مونت بلانك", 4808], ["توبقال", 4167],
+            ["جبل فوجي", 3776], ["جبل سانت كاترين", 2629]
+        ];
+
+        // أنهار [الاسم, الطول بالكم]
+        const riversDB = [
+            ["نهر النيل", 6650], ["نهر الأمازون", 6400], ["نهر اليانغتسي", 6300], ["نهر المسيسيبي", 6275],
+            ["نهر ينيسي", 5539], ["النهر الأصفر", 5464], ["نهر أوب", 5410], ["نهر بارانا", 4880],
+            ["نهر الكونغو", 4700], ["نهر آمور", 4444], ["نهر ميكونغ", 4350], ["نهر النيجر", 4180],
+            ["نهر الفولغا", 3531], ["نهر الدانوب", 2850], ["نهر الفرات", 2800], ["نهر دجلة", 1850]
+        ];
+
+        // اكتشافات واختراعات [الاكتشاف, العالم, السنة, المستوى]
+        const discoveriesDB = [
+            ["المصباح الكهربائي العملي", "توماس إديسون", 1879, "easy"],
+            ["الهاتف السلكي", "ألكسندر جراهام بيل", 1876, "easy"],
+            ["البنسلين (أول مضاد حيوي)", "ألكسندر فلمنج", 1928, "hard"],
+            ["الأشعة السينية (X-Ray)", "فيلهلم رونتغن", 1895, "hard"],
+            ["النشاط الإشعاعي", "هنري بيكريل", 1896, "hard"],
+            ["الديناميت", "ألفريد نوبل", 1867, "hard"],
+            ["الجدول الدوري الحديث", "ديمتري مندلييف", 1869, "hard"],
+            ["لقاح الجدري", "إدوارد جينر", 1796, "impossible"],
+            ["فصائل الدم البشرية (ABO)", "كارل لاندشتاينر", 1901, "impossible"],
+            ["البنية اللولبية المزدوجة للـ DNA", "واتسون وكريك", 1953, "impossible"],
+            ["أول عملية زراعة قلب بشري", "كريستيان برنارد", 1967, "impossible"],
+            ["بنية الإلكترون واكتشافه", "جوزيف طومسون", 1897, "impossible"],
+            ["الموصلية الفائقة (Superconductivity)", "هايكه كامرلينغ أونيس", 1911, "impossible"],
+            ["النيوترون داخل نواة الذرة", "جيمس تشادويك", 1932, "impossible"],
+            ["موجات الراديو الكهرومغناطيسية عملياً", "هاينريش هيرتز", 1887, "impossible"]
+        ];
+
+        // كأس العالم [السنة, المستضيف, البطل, الوصيف, نتيجة النهائي, المستوى]
+        const worldCupsDB = [
+            [1930, "الأوروغواي", "الأوروغواي", "الأرجنتين", "4-2", "hard"],
+            [1934, "إيطاليا", "إيطاليا", "تشيكوسلوفاكيا", "2-1", "impossible"],
+            [1938, "فرنسا", "إيطاليا", "المجر", "4-2", "impossible"],
+            [1950, "البرازيل", "الأوروغواي", "البرازيل", "2-1", "hard"],
+            [1954, "سويسرا", "ألمانيا الغربية", "المجر", "3-2", "impossible"],
+            [1958, "السويد", "البرازيل", "السويد", "5-2", "impossible"],
+            [1962, "تشيلي", "البرازيل", "تشيكوسلوفاكيا", "3-1", "impossible"],
+            [1966, "إنجلترا", "إنجلترا", "ألمانيا الغربية", "4-2", "hard"],
+            [1970, "المكسيك", "البرازيل", "إيطاليا", "4-1", "hard"],
+            [1974, "ألمانيا الغربية", "ألمانيا الغربية", "هولندا", "2-1", "impossible"],
+            [1978, "الأرجنتين", "الأرجنتين", "هولندا", "3-1", "hard"],
+            [1982, "إسبانيا", "إيطاليا", "ألمانيا الغربية", "3-1", "hard"],
+            [1986, "المكسيك", "الأرجنتين", "ألمانيا الغربية", "3-2", "hard"],
+            [1990, "إيطاليا", "ألمانيا الغربية", "الأرجنتين", "1-0", "hard"],
+            [1994, "الولايات المتحدة", "البرازيل", "إيطاليا", "0-0 (ركلات الترجيح)", "hard"],
+            [1998, "فرنسا", "فرنسا", "البرازيل", "3-0", "easy"],
+            [2002, "كوريا الجنوبية واليابان", "البرازيل", "ألمانيا", "2-0", "easy"],
+            [2006, "ألمانيا", "إيطاليا", "فرنسا", "1-1 (ركلات الترجيح)", "easy"],
+            [2010, "جنوب أفريقيا", "إسبانيا", "هولندا", "1-0", "easy"],
+            [2014, "البرازيل", "ألمانيا", "الأرجنتين", "1-0", "easy"],
+            [2018, "روسيا", "فرنسا", "كرواتيا", "4-2", "easy"],
+            [2022, "قطر", "الأرجنتين", "فرنسا", "3-3 (ركلات الترجيح)", "easy"],
+            [2026, "أمريكا وكندا والمكسيك", "إسبانيا", "الأرجنتين", "1-0", "easy"]
+        ];
+
+        // الكرة الذهبية [السنة, الفائز, المستوى]
+        const ballonDorDB = [
+            [1956, "ستانلي ماثيوز", "impossible"], [1958, "ريمون كوبا", "impossible"], [1960, "لويس سواريز الإسباني", "impossible"],
+            [1961, "عمر سيفوري", "impossible"], [1962, "جوزيف ماسوبوست", "impossible"], [1963, "ليف ياشين", "hard"],
+            [1964, "دينيس لو", "impossible"], [1965, "أوزيبيو", "hard"], [1966, "بوبي تشارلتون", "hard"],
+            [1967, "فلوريان ألبرت", "impossible"], [1968, "جورج بيست", "hard"], [1969, "جياني ريفيرا", "impossible"],
+            [1970, "جيرد مولر", "hard"], [1971, "يوهان كرويف", "hard"], [1972, "فرانز بيكنباور", "hard"],
+            [1975, "أوليغ بلوخين", "impossible"], [1977, "ألان سيمونسن", "impossible"], [1978, "كيفن كيغان", "impossible"],
+            [1982, "باولو روسي", "hard"], [1983, "ميشيل بلاتيني", "hard"], [1986, "إيغور بيلانوف", "impossible"],
+            [1987, "رود خوليت", "impossible"], [1988, "ماركو فان باستن", "hard"], [1990, "لوثار ماتيوس", "hard"],
+            [1991, "جان بيير بابان", "impossible"], [1993, "روبرتو باجيو", "hard"], [1994, "خريستو ستويتشكوف", "hard"],
+            [1995, "جورج ويا", "hard"], [1996, "ماتياس زامر", "impossible"], [1997, "رونالدو الظاهرة", "easy"],
+            [1998, "زين الدين زيدان", "easy"], [1999, "ريفالدو", "hard"], [2000, "لويس فيغو", "hard"],
+            [2001, "مايكل أوين", "hard"], [2003, "بافل نيدفيد", "hard"], [2004, "أندري شيفتشينكو", "hard"],
+            [2005, "رونالدينيو", "easy"], [2006, "فابيو كانافارو", "easy"], [2007, "ريكاردو كاكا", "easy"],
+            [2008, "كريستيانو رونالدو", "easy"], [2009, "ليونيل ميسي", "easy"], [2018, "لوكا مودريتش", "easy"],
+            [2022, "كريم بنزيما", "easy"], [2024, "رودري", "easy"], [2025, "عثمان ديمبيلي", "hard"],
+            [2026, "هاري كين", "easy"]
+        ];
+
+        // دوري أبطال أوروبا [السنة, البطل, الوصيف, المستوى]
+        const uclDB = [
+            [1960, "ريال مدريد", "أينتراخت فرانكفورت", "impossible"],
+            [1967, "سلتيك", "إنتر ميلان", "impossible"],
+            [1970, "فينورد", "سلتيك", "impossible"],
+            [1979, "نوتنغهام فورست", "مالمو", "impossible"],
+            [1980, "نوتنغهام فورست", "هامبورغ", "impossible"],
+            [1982, "أستون فيلا", "بايرن ميونخ", "impossible"],
+            [1983, "هامبورغ", "يوفنتوس", "impossible"],
+            [1986, "ستيوا بوخارست", "برشلونة", "impossible"],
+            [1987, "بورتو", "بايرن ميونخ", "impossible"],
+            [1988, "آيندهوفن", "بنفيكا", "impossible"],
+            [1991, "النجم الأحمر", "أولمبيك مرسيليا", "impossible"],
+            [1993, "أولمبيك مرسيليا", "إيه سي ميلان", "hard"],
+            [1995, "أياكس أمستردام", "إيه سي ميلان", "hard"],
+            [1996, "يوفنتوس", "أياكس أمستردام", "hard"],
+            [1997, "بوروسيا دورتموند", "يوفنتوس", "hard"],
+            [1999, "مانشستر يونايتد", "بايرن ميونخ", "easy"],
+            [2004, "بورتو", "موناكو", "hard"],
+            [2005, "ليفربول", "إيه سي ميلان", "easy"],
+            [2010, "إنتر ميلان", "بايرن ميونخ", "hard"],
+            [2012, "تشيلسي", "بايرن ميونخ", "easy"],
+            [2019, "ليفربول", "توتنهام هوتسبر", "easy"],
+            [2020, "بايرن ميونخ", "باريس سان جيرمان", "easy"],
+            [2021, "تشيلسي", "مانشستر سيتي", "easy"],
+            [2023, "مانشستر سيتي", "إنتر ميلان", "easy"],
+            [2024, "ريال مدريد", "بوروسيا دورتموند", "easy"],
+            [2025, "باريس سان جيرمان", "إنتر ميلان", "easy"],
+            [2026, "باريس سان جيرمان", "أرسنال", "easy"]
+        ];
+
+        // السور القرآنية الموثقة (برواية حفص) [الاسم, الترتيب, الآيات, النوع]
+        const surahsDB = [
+            ["الفاتحة",1,7,"مكية"], ["البقرة",2,286,"مدنية"], ["آل عمران",3,200,"مدنية"],
+            ["النساء",4,176,"مدنية"], ["المائدة",5,120,"مدنية"], ["الأنعام",6,165,"مكية"],
+            ["الأعراف",7,206,"مكية"], ["الأنفال",8,75,"مدنية"], ["التوبة",9,129,"مدنية"],
+            ["يونس",10,109,"مكية"], ["هود",11,123,"مكية"], ["يوسف",12,111,"مكية"],
+            ["الرعد",13,43,"مدنية"], ["إبراهيم",14,52,"مكية"], ["الحجر",15,99,"مكية"],
+            ["النحل",16,128,"مكية"], ["الإسراء",17,111,"مكية"], ["الكهف",18,110,"مكية"],
+            ["مريم",19,98,"مكية"], ["طه",20,135,"مكية"], ["الأنبياء",21,112,"مكية"],
+            ["الحج",22,78,"مدنية"], ["المؤمنون",23,118,"مكية"], ["النور",24,64,"مدنية"],
+            ["الفرقان",25,77,"مكية"], ["الشعراء",26,227,"مكية"],
+            ["النبأ",78,40,"مكية"], ["النازعات",79,46,"مكية"], ["عبس",80,42,"مكية"],
+            ["التكوير",81,29,"مكية"], ["الانفطار",82,19,"مكية"], ["المطففين",83,36,"مكية"],
+            ["الانشقاق",84,25,"مكية"], ["البروج",85,22,"مكية"], ["الطارق",86,17,"مكية"],
+            ["الأعلى",87,19,"مكية"], ["الغاشية",88,26,"مكية"], ["الفجر",89,30,"مكية"],
+            ["البلد",90,20,"مكية"], ["الشمس",91,15,"مكية"], ["الليل",92,21,"مكية"],
+            ["الضحى",93,11,"مكية"], ["الشرح",94,8,"مكية"], ["التين",95,8,"مكية"],
+            ["العلق",96,19,"مكية"], ["القدر",97,5,"مكية"], ["البينة",98,8,"مدنية"],
+            ["الزلزلة",99,8,"مدنية"], ["العاديات",100,11,"مكية"], ["القارعة",101,11,"مكية"],
+            ["التكاثر",102,8,"مكية"], ["العصر",103,3,"مكية"], ["الهمزة",104,9,"مكية"],
+            ["الفيل",105,5,"مكية"], ["قريش",106,4,"مكية"], ["الماعون",107,7,"مكية"],
+            ["الكوثر",108,3,"مكية"], ["الكافرون",109,6,"مكية"], ["النصر",110,3,"مدنية"],
+            ["المسد",111,5,"مكية"], ["الإخلاص",112,4,"مكية"], ["الفلق",113,5,"مكية"],
+            ["الناس",114,6,"مكية"]
+        ];
+
+        // =========================================================================
+        // 2. أسئلة يدوية منتقاة بعناية لكل مستوى (خاصة الأسئلة المستحيلة!)
+        // =========================================================================
+        const curatedDB = {
+            general: {
+                easy: [
+                    { q: "ما هو أكبر كوكب في المجموعة الشمسية؟", options: ["المريخ", "المشتري", "زحل", "نبتون"], answer: 1 },
+                    { q: "كم عدد ألوان قوس قزح؟", options: ["5 ألوان", "6 ألوان", "7 ألوان", "8 ألوان"], answer: 2 },
+                    { q: "ما هو الحيوان البري الأسرع على وجه الأرض؟", options: ["الأسد", "الفهد الصياد", "النمر", "الغزال"], answer: 1 },
+                    { q: "في أي قارة تقع صحراء الربع الخالي؟", options: ["أفريقيا", "آسيا", "أستراليا", "أمريكا الجنوبية"], answer: 1 },
+                    { q: "ما هو العضو المسؤول عن ضخ الدم في جسم الإنسان؟", options: ["الرئة", "الكبد", "القلب", "الطحال"], answer: 2 },
+                    { q: "ما هي أكبر قارة في العالم من حيث المساحة؟", options: ["أفريقيا", "آسيا", "أوروبا", "أمريكا الشمالية"], answer: 1 }
+                ],
+                hard: [
+                    { q: "ما هي الدولة الأوروبية الحبيسة المزدوجة (دولة غير ساحلية تحدها دول غير ساحلية فقط)؟", options: ["أندورا", "ليختنشتاين", "لوكسمبورغ", "سان مارينو"], answer: 1 },
+                    { q: "ما هو البحر الوحيد في العالم الذي ليس له شواطئ برية وتحدده التيارات المحيطية فقط؟", options: ["بحر سارغاسو", "بحر ويديل", "بحر بارنتس", "بحر تاسمان"], answer: 0 },
+                    { q: "ما اسم الصبغة المحتوية على النحاس التي تجعل دم الأخطبوط أزرق اللون؟", options: ["الميوغلوبين", "الهيموسيانين", "الفيريتين", "البيليروبين"], answer: 1 },
+                    { q: "ما هو المعدن الذي يحتل الدرجة رقم 9 على مقياس (موس) للصلادة مباشرة قبل الألماس؟", options: ["التوباز", "الكورندوم", "الفلسبار", "الكوارتز"], answer: 1 },
+                    { q: "من هو مؤلف رواية (مئة عام من العزلة) الحائز على جائزة نوبل للأدب؟", options: ["باولو كويلو", "غابرييل غارثيا ماركيز", "خورخي لويس بورخيس", "ماريو فارغاس يوسا"], answer: 1 },
+                    { q: "ما هي وحدة قياس شدة الإضاءة في النظام الدولي للوحدات (SI)؟", options: ["اللومن", "اللوكس", "القنديلة (الكانديلا)", "الواط"], answer: 2 }
+                ],
+                impossible: [
+                    { q: "ما الاسم العلمي للحد الجوي الفاصل بين طبقتي التروبوسفير والستراتوسفير في الغلاف الجوي؟", options: ["التروبوبوز", "الميزوبوز", "الستراتوبوز", "الإكزوسفير"], answer: 0 },
+                    { q: "كم تبلغ سرعة الإفلات (Escape Velocity) اللازمة للخروج من جاذبية كوكب الأرض تقريباً؟", options: ["7.9 كم/ث", "11.2 كم/ث", "16.7 كم/ث", "42.1 كم/ث"], answer: 1 },
+                    { q: "ما هي أول دولة في التاريخ تمنح النساء حق التصويت في الانتخابات البرلمانية الوطنية عام 1893؟", options: ["فنلندا", "نيوزيلندا", "النرويج", "أستراليا"], answer: 1 },
+                    { q: "ما هو اسم النقطة البحرية النائية في المحيط الهادئ التي تُعد أبعد نقطة على الأرض عن أي يابسة؟", options: ["نقطة نيمو", "نقطة ماجلان", "جزيرة بوفيه", "خندق كيرماديك"], answer: 0 },
+                    { q: "في أي عام وُقّعت (معاهدة وستفاليا) التي أسست لمفهوم السيادة الوطنية للدول في أوروبا؟", options: ["1517", "1648", "1713", "1815"], answer: 1 },
+                    { q: "ما هي أصغر عظمة في جسم الإنسان ويبلغ طولها نحو 2.8 مليمتر فقط؟", options: ["عظمة المطرقة", "عظمة السندان", "عظمة الركاب", "العظمة اللامية"], answer: 2 },
+                    { q: "أي جزيء حيوي يُعد الإنزيم الأكثر وفرة على كوكب الأرض لكونه المسؤول عن تثبيت الكربون في النباتات؟", options: ["الأميليز", "روبيسكو (RuBisCO)", "الكاتالاز", "الهيلكاز"], answer: 1 },
+                    { q: "ما اسم السديم الذي التقط فيه تلسكوب جيمس ويب أول صورة علمية عميقة له في يوليو 2022؟", options: ["سديم الجبار", "سديم كارينا (الجؤجؤ)", "سديم السرطان", "سديم رأس الحصان"], answer: 1 }
+                ]
+            },
+            riddles: {
+                easy: [
+                    { q: "ما هو الشيء الذي كلما أخذت منه كبر واتسع؟", options: ["الجبل", "الحفرة", "البحر", "الظل"], answer: 1 },
+                    { q: "ما هو الشيء الذي له أسنان كثيرة ولكنه لا يعض أبداً؟", options: ["المشط", "المفتاح", "المقص", "القلم"], answer: 0 },
+                    { q: "بيت ليس فيه أبواب ولا نوافذ ولا سقف، فما هو؟", options: ["الخيمة", "بيت الشعر", "الكهف", "القصر"], answer: 1 },
+                    { q: "في سباق جري، إذا تجاوزت المتسابق الذي في المركز الثاني، فما مركزك الآن؟", options: ["الأول", "الثاني", "الثالث", "الرابع"], answer: 1 }
+                ],
+                hard: [
+                    { q: "دفع 3 أصدقاء 30 جنيهاً، فأرجع النادل 5؛ أخذوا 3 وتركوا 2. لو قلنا دفعوا 27 + 2 = 29، أين الجنيه الناقص؟", options: ["أخذه المحاسب", "الحساب خاطئ لأن الـ 2 تُطرح من 27 ولا تُجمع معها", "ضريبة الخدمة", "تغيّر السعر"], answer: 1 },
+                    { q: "رجل وُلد في عام 1990، وتوفي في عام 1990 وهو في السبعين من عمره، كيف حدث ذلك؟", options: ["خطأ في شهادة الميلاد", "1990 كان رقم غرفته في المستشفى", "اختلاف التقاويم", "تشابه أسماء"], answer: 1 },
+                    { q: "إذا وضعت مكعب ثلج يطفو في كوب ماء مملوء حتى حافته تماماً، ماذا يحدث لمستوى الماء بعد ذوبانه؟", options: ["يفيض خارج الكوب", "ينخفض مستواه", "يبقى مستواه كما هو تماماً", "يرتفع ثم ينخفض"], answer: 2 },
+                    { q: "خارج غرفة مغلقة 3 مفاتيح لـ 3 مصابيح بالداخل، ومسموح لك بالدخول مرة واحدة؛ كيف تحدد كل مفتاح؟", options: ["تشغل واحداً وتدخل", "تشغل الأول لدقائق وتطفئه ثم تشغل الثاني وتدخل", "تشغل الثلاثة معاً", "لا يمكن معرفتها"], answer: 1 }
+                ],
+                impossible: [
+                    { q: "في جزيرة الفرسان (يقولون الصدق دائماً) والكاذبين (يكذبون دائماً)، قال لك شخص (أ): أنا كاذب إذا وفقط إذا كان (ب) صادقاً. ما حقيقة (أ) و(ب)؟", options: ["كلاهما صادق", "أ كاذب وب صادق", "ب كاذب حتماً وأ يمكن أن يكون صادقاً أو كاذباً (ب كاذب)", "كلاهما كاذب"], answer: 2 },
+                    { q: "لديك 100 سجين مرقمين، ولغز القبعات (سوداء أو بيضاء) في طابور ينظرون للأمام، يُسمح لكل سجين بقول كلمة واحدة (أسود/أبيض) لإنقاذ أكبر عدد. كم سجيناً يمكن إنقاذهم بضمان 100%؟", options: ["50 سجيناً", "98 سجيناً", "99 سجيناً على الأقل", "100 سجين بضمان كامل"], answer: 2 },
+                    { q: "في لغز (مونتي هول) الشهير: أمامك 3 أبواب (خلف أحدها سيارة والبقية ماعز). اخترت باباً، ففتح المذيع باباً آخر فيه ماعز. ما احتمال فوزك بالسيارة إذا غيّرت اختيارك؟", options: ["1/2", "1/3", "2/3", "3/4"], answer: 2 },
+                    { q: "لديك 12 كرة متطابقة، واحدة فقط مختلفة في الوزن (لا تعلم هل هي أثقل أم أخف!). ما أقل عدد من الوزنات بميزان كفتين لمعرفة الكرة ونوع اختلافها يقيناً؟", options: ["وزنتان", "3 وزنات", "4 وزنات", "5 وزنات"], answer: 1 },
+                    { q: "كم عدد المربعات الكلية (بكل الأحجام) التي يمكنك رسمها على رقعة شطرنج قياسية مقاس 8×8؟", options: ["64 مربعاً", "128 مربعاً", "204 مربعات", "256 مربعاً"], answer: 2 }
+                ]
+            },
+            football: {
+                easy: [
+                    { q: "كم عدد اللاعبين الأساسيين لكل فريق داخل الملعب في كرة القدم؟", options: ["9 لاعبين", "10 لاعبين", "11 لاعباً", "12 لاعباً"], answer: 2 },
+                    { q: "ما هو المنتخب الأكثر تتويجاً ببطولة كأس العالم برصيد 5 ألقاب؟", options: ["ألمانيا", "إيطاليا", "البرازيل", "الأرجنتين"], answer: 2 },
+                    { q: "من هو النادي الأكثر فوزاً بدوري أبطال أوروبا برصيد 15 لقباً؟", options: ["ميلان", "بايرن ميونخ", "ريال مدريد", "برشلونة"], answer: 2 },
+                    { q: "كم مرة تُوّج منتخب مصر بلقب كأس أمم أفريقيا (الرقم القياسي)؟", options: ["5 مرات", "6 مرات", "7 مرات", "8 مرات"], answer: 2 }
+                ],
+                hard: [
+                    { q: "من هو اللاعب الوحيد الذي فاز بدوري أبطال أوروبا مع 3 أندية مختلفة (أياكس، ريال مدريد، ميلان)؟", options: ["صامويل إيتو", "كلارنس سيدورف", "كريستيانو رونالدو", "توني كروس"], answer: 1 },
+                    { q: "كم هدفاً سجل الفرنسي (جاست فونتين) في نسخة واحدة من كأس العالم (1958) كرقم قياسي؟", options: ["10 أهداف", "11 هدفاً", "13 هدفاً", "15 هدفاً"], answer: 2 },
+                    { q: "ما هو النادي المصري الذي حقق لقب دوري أبطال أفريقيا لأول مرة في تاريخه عام 2025؟", options: ["الأهلي", "الزمالك", "بيراميدز", "الإسماعيلي"], answer: 2 },
+                    { q: "من سجل هدف الفوز لإسبانيا في نهائي كأس العالم 2026 أمام الأرجنتين في الأشواط الإضافية؟", options: ["لامين يامال", "فيران توريس", "نيكو ويليامز", "بيدري"], answer: 1 }
+                ],
+                impossible: [
+                    { q: "من هو اللاعب الذي سجل 4 أهداف (سوبر هاتريك) في نهائي دوري أبطال أوروبا 1960 الذي انتهى 7-3 لريال مدريد؟", options: ["ألفريدو دي ستيفانو", "فيرينتس بوشكاش", "ريمون كوبا", "خينتو"], answer: 1 },
+                    { q: "من هو أول لاعب أفريقي يسجل هدفاً في تاريخ نهائيات كأس العالم (كان مع منتخب مصر 1934)؟", options: ["حسين حجازي", "عبد الرحمن فوزي", "مختار التتش", "العربي بن مبارك"], answer: 1 },
+                    { q: "من هو الحارس صاحب الرقم القياسي لأطول سلسلة دقائق دون استقبال أهداف في كأس العالم (517 دقيقة)؟", options: ["بيتر شيلتون", "والتر زينغا", "سيب ماير", "تافاريل"], answer: 1 },
+                    { q: "أي منتخب تُوّج بلقب كأس أمم أفريقيا 2025 بعد قرار محكمة التحكيم الرياضية (CAS) في نوفمبر 2026؟", options: ["المغرب", "السنغال", "كوت ديفوار", "مصر"], answer: 1 },
+                    { q: "في أي دقيقة سجل الأرجنتيني خورخي بوروتشاغا هدف الفوز التاريخي في نهائي مونديال 1986 أمام ألمانيا؟", options: ["الدقيقة 78", "الدقيقة 84", "الدقيقة 88", "الدقيقة 90"], answer: 1 },
+                    { q: "ما هو النادي الذي حقق لقب دوري أبطال أفريقيا 2026 على حساب الجيش الملكي المغربي؟", options: ["الأهلي المصري", "ماميلودي صن داونز", "الترجي التونسي", "الوداد المغربي"], answer: 1 }
+                ]
+            },
+            religious: {
+                easy: [
+                    { q: "ما هي أطول سورة في القرآن الكريم؟", options: ["آل عمران", "البقرة", "النساء", "الأعراف"], answer: 1 },
+                    { q: "من هو أول الخلفاء الراشدين؟", options: ["عمر بن الخطاب", "أبو بكر الصديق", "عثمان بن عفان", "علي بن أبي طالب"], answer: 1 },
+                    { q: "ما هي السورة القرآنية التي تبدأ بدون البسملة؟", options: ["التوبة", "الأنفال", "النمل", "الكهف"], answer: 0 },
+                    { q: "في أي عام هجري وقعت غزوة بدر الكبرى؟", options: ["السنة الأولى", "السنة الثانية", "السنة الثالثة", "السنة الخامسة"], answer: 1 }
+                ],
+                hard: [
+                    { q: "ما اسم أول معركة بحرية كبرى انتصر فيها المسلمون على الأسطول البيزنطي عام 34 هـ؟", options: ["القادسية", "ذات الصواري", "اليرموك", "ملاذكرد"], answer: 1 },
+                    { q: "من هو الخليفة الأموي الذي عَرّب الدواوين وسكّ أول عملة إسلامية خالصة؟", options: ["معاوية بن أبي سفيان", "عبد الملك بن مروان", "عمر بن عبد العزيز", "الوليد بن عبد الملك"], answer: 1 },
+                    { q: "كم عدد السور القرآنية التي تبدأ بالحروف المقطعة؟", options: ["25 سورة", "29 سورة", "31 سورة", "27 سورة"], answer: 1 },
+                    { q: "ما هي السورة التي ورد فيها ذكر لفظ الجلالة (الله) في كل آية من آياتها؟", options: ["الإخلاص", "المجادلة", "الصف", "التغابن"], answer: 1 }
+                ],
+                impossible: [
+                    { q: "من هو آخر من مات من الصحابة بإجماع معظم المؤرخين (توفي بمكة قرابة عام 110 هـ)؟", options: ["أنس بن مالك", "سهل بن سعد", "أبو الطفيل عامر بن واثلة الليثي", "محمود بن الربيع"], answer: 2 },
+                    { q: "من هو القائد المسلم الذي استُشهد بعد أن هزمته الفرس في (معركة الجسر) عام 13 هـ؟", options: ["المثنى بن حارثة", "أبو عبيد بن مسعود الثقفي", "النعمان بن مقرن", "عمرو بن معد يكرب"], answer: 1 },
+                    { q: "من هو الخليفة العباسي الذي بنى مدينة (سامراء) واتخذها عاصمة للخلافة عام 221 هـ؟", options: ["المأمون", "المعتصم بالله", "الواثق بالله", "المتوكل على الله"], answer: 1 },
+                    { q: "ما هي المعركة البحرية الفاصلة التي وقعت عام 1571م بين الأسطول العثماني والتحالف المسيحي الأوروبي؟", options: ["معركة بريفيزا", "معركة ليبانتو", "معركة جربة", "معركة نافارين"], answer: 1 },
+                    { q: "ما هي الآية القرآنية الوحيدة التي جمعت حروف اللغة العربية الـ 28 كلها في آية واحدة؟", options: ["آية الكرسي", "آخر آية من سورة الفتح (محمد رسول الله...)", "آية الدَّين", "آية النور"], answer: 1 },
+                    { q: "من هو الصحابي الذي أرسله النبي ﷺ لإبلاغ أوائل سورة براءة (التوبة) في موسم الحج عام 9 هـ خلف أبي بكر؟", options: ["عمر بن الخطاب", "علي بن أبي طالب", "سعد بن أبي وقاص", "معاذ بن جبل"], answer: 1 }
+                ]
+            }
+        };
+
+        // =========================================================================
+        // 3. دوال مساعدة ذكية وتوليد آلاف الأسئلة
+        // =========================================================================
+        function randInt(min, max) {
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        function pickRandom(arr) {
+            return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        function gcd(a, b) {
+            return b === 0 ? a : gcd(b, a % b);
+        }
+
+        function modPow(base, exp, mod) {
+            let res = 1;
+            base %= mod;
+            while (exp > 0) {
+                if (exp % 2 === 1) res = (res * base) % mod;
+                base = (base * base) % mod;
+                exp = Math.floor(exp / 2);
+            }
+            return res;
+        }
+
+        function nCr(n, k) {
+            if (k > n) return 0;
+            if (k === 0 || k === n) return 1;
+            let res = 1;
+            for (let i = 1; i <= k; i++) {
+                res = (res * (n - i + 1)) / i;
+            }
+            return Math.round(res);
+        }
+
+        function buildNumericDistractors(correct, spreadList) {
+            const used = new Set([correct]);
+            const distractors = [];
+            for (const delta of shuffleArray(spreadList)) {
+                const val = correct + delta;
+                if (val > 0 && !used.has(val)) {
+                    used.add(val);
+                    distractors.push(val);
+                    if (distractors.length === 3) break;
+                }
+            }
+            let offset = 1;
+            while (distractors.length < 3) {
+                const val = correct + offset;
+                if (!used.has(val)) {
+                    used.add(val);
+                    distractors.push(val);
+                }
+                offset++;
+            }
+            return distractors;
+        }
+
+        function formatQuestion(id, q, correctOption, wrongOptions) {
+            const all = [
+                { text: String(correctOption), isCorrect: true },
+                ...wrongOptions.slice(0, 3).map(w => ({ text: String(w), isCorrect: false }))
+            ];
+            const shuffled = shuffleArray(all);
+            return {
+                id,
+                q,
+                options: shuffled.map(o => o.text),
+                answer: shuffled.findIndex(o => o.isCorrect)
+            };
+        }
+
+        function pickDistinctValues(correctVal, poolValues) {
+            const used = new Set([String(correctVal)]);
+            const wrongs = [];
+            for (const val of shuffleArray(poolValues)) {
+                const s = String(val);
+                if (!used.has(s)) {
+                    used.add(s);
+                    wrongs.push(s);
+                    if (wrongs.length === 3) break;
+                }
+            }
+            return wrongs;
+        }
+
+        // --- مولد قسم: معلومات عامة وثقافة ---
+        function generateGeneralQuestion(diff) {
+            const mode = randInt(1, 5);
+
+            // أ) أسئلة يدوية
+            if (mode === 1) {
+                const list = curatedDB.general[diff];
+                const idx = randInt(0, list.length - 1);
+                const item = list[idx];
+                return formatQuestion(`cur_gen_${diff}_${idx}`, item.q, item.options[item.answer], item.options.filter((_, i) => i !== item.answer));
+            }
+
+            // ب) عواصم وعملات الدول
+            if (mode === 2) {
+                const filtered = countriesDB.filter(c => c[4] === diff);
+                const target = pickRandom(filtered.length ? filtered : countriesDB);
+                const subMode = randInt(1, 3);
+                if (subMode === 1) {
+                    const wrongs = pickDistinctValues(target[1], countriesDB.map(c => c[1]));
+                    return formatQuestion(`cap_${target[0]}`, `ما هي العاصمة الرسمية لدولة (${target[0]})؟`, target[1], wrongs);
+                } else if (subMode === 2 && diff !== "easy") {
+                    const wrongs = pickDistinctValues(target[2], countriesDB.map(c => c[2]));
+                    return formatQuestion(`cur_${target[0]}`, `ما هي العملة الرسمية المتداولة في (${target[0]})؟`, target[2], wrongs);
+                } else {
+                    const wrongs = pickDistinctValues(target[0], countriesDB.filter(c => c[1] !== target[1]).map(c => c[0]));
+                    return formatQuestion(`revcap_${target[1]}`, `أي دولة من الدول التالية عاصمتها هي مدينة (${target[1]})؟`, target[0], wrongs);
+                }
+            }
+
+            // ج) الجدول الدوري والذرة
+            if (mode === 3) {
+                const filtered = elementsDB.filter(e => e[3] === diff);
+                const el = pickRandom(filtered.length ? filtered : elementsDB);
+                if (diff === "impossible") {
+                    const wrongs = buildNumericDistractors(el[2], [-4, -3, -2, -1, 1, 2, 3, 4, 6]);
+                    return formatQuestion(`atom_${el[1]}`, `ما هو العدد الذري لعنصر (${el[0]}) ذي الرمز (${el[1]}) في الجدول الدوري؟`, el[2], wrongs);
+                } else {
+                    const askSymbol = randInt(0, 1) === 0;
+                    if (askSymbol) {
+                        const wrongs = pickDistinctValues(el[1], elementsDB.map(e => e[1]));
+                        return formatQuestion(`sym_${el[1]}`, `ما هو الرمز الكيميائي لعنصر (${el[0]})؟`, el[1], wrongs);
+                    } else {
+                        const wrongs = pickDistinctValues(el[0], elementsDB.map(e => e[0]));
+                        return formatQuestion(`elname_${el[1]}`, `أي عنصر كيميائي يُرمز له في الجدول الدوري بالرمز (${el[1]})؟`, el[0], wrongs);
+                    }
+                }
+            }
+
+            // د) مقارنات الجغرافيا (توليفات بالآلاف)
+            if (mode === 4) {
+                const useMountains = randInt(0, 1) === 0;
+                const source = useMountains ? mountainsDB : riversDB;
+                const minGap = diff === "easy" ? 1500 : (diff === "hard" ? 450 : 60);
+
+                const shuffled = shuffleArray(source);
+                const picked = [shuffled[0]];
+                for (let i = 1; i < shuffled.length && picked.length < 4; i++) {
+                    const ok = picked.every(p => Math.abs(p[1] - shuffled[i][1]) >= minGap);
+                    if (ok) picked.push(shuffled[i]);
+                }
+                if (picked.length === 4) {
+                    const sorted = [...picked].sort((a, b) => b[1] - a[1]);
+                    const askHighest = randInt(0, 1) === 0;
+                    const winner = askHighest ? sorted[0] : sorted[3];
+                    const wrongs = picked.filter(p => p[0] !== winner[0]).map(p => p[0]);
+                    const ids = picked.map(p => p[0]).sort().join("_");
+                    const label = useMountains
+                        ? (askHighest ? "أي من القمم الجبلية التالية هي الأعلى ارتفاعاً؟" : "أي من القمم الجبلية التالية هي الأقل ارتفاعاً؟")
+                        : (askHighest ? "أي من الأنهار التالية هو الأطول؟" : "أي من الأنهار التالية هو الأقصر طولاً؟");
+                    return formatQuestion(`geo_${askHighest}_${ids}`, label, winner[0], wrongs);
+                }
+            }
+
+            // هـ) الاكتشافات العلمية
+            const discList = discoveriesDB.filter(d => d[3] === diff);
+            const d = pickRandom(discList.length ? discList : discoveriesDB);
+            if (diff === "impossible") {
+                const wrongs = buildNumericDistractors(d[2], [-12, -8, -5, -3, 3, 5, 8, 12]);
+                return formatQuestion(`disc_yr_${d[0]}`, `في أي عام ميلادي تم الإعلان عن اكتشاف/اختراع (${d[0]})؟`, d[2], wrongs);
+            } else {
+                const wrongs = pickDistinctValues(d[1], discoveriesDB.map(x => x[1]));
+                return formatQuestion(`disc_who_${d[0]}`, `من هو العالم الذي يعود إليه الفضل في اكتشاف/اختراع (${d[0]})؟`, d[1], wrongs);
+            }
+        }
+
+        // --- مولد قسم: ألغاز وذكاء (توليد رياضي ومنطقي لا نهائي) ---
+        function generateRiddleQuestion(diff) {
+            const mode = randInt(1, 5);
+
+            // 1) ألغاز كلامية ومنطقية منتقاة
+            if (mode === 1) {
+                const list = curatedDB.riddles[diff];
+                const idx = randInt(0, list.length - 1);
+                const item = list[idx];
+                return formatQuestion(`cur_rid_${diff}_${idx}`, item.q, item.options[item.answer], item.options.filter((_, i) => i !== item.answer));
+            }
+
+            // 2) متتاليات الأرقام
+            if (mode === 2) {
+                if (diff === "easy") {
+                    const start = randInt(3, 18);
+                    const step = randInt(4, 13);
+                    const seq = [0,1,2,3,4].map(i => start + i * step);
+                    const ans = start + 5 * step;
+                    const wrongs = buildNumericDistractors(ans, [-step, -2, 2, 4, step]);
+                    return formatQuestion(`seq_e_${start}_${step}`, `ما الرقم المفقود في المتتالية: ${seq.join(" ، ")} ، (...)؟`, ans, wrongs);
+                } else if (diff === "hard") {
+                    const start = randInt(2, 10);
+                    const k = randInt(2, 5);
+                    let seq = [start];
+                    for (let i = 1; i <= 5; i++) seq.push(seq[i - 1] + i * k);
+                    const ans = seq.pop();
+                    const wrongs = buildNumericDistractors(ans, [-6, -4, -2, 2, 4, 6]);
+                    return formatQuestion(`seq_h_${start}_${k}`, `أكمل المتتالية الذكية: ${seq.join(" ، ")} ، (...)؟`, ans, wrongs);
+                } else {
+                    // مستحيل: n^3 + n + c أو 2*prev + n
+                    const type = randInt(0, 1);
+                    if (type === 0) {
+                        const c = randInt(1, 9);
+                        const seq = [1, 2, 3, 4, 5].map(n => n * n * n - n + c);
+                        const ans = 6 * 6 * 6 - 6 + c;
+                        const wrongs = buildNumericDistractors(ans, [-12, -6, -4, 4, 6, 12, 18]);
+                        return formatQuestion(`seq_imp1_${c}`, `لغز العباقرة — أكمل المتتالية الصعبة: ${seq.join(" ، ")} ، (...)؟`, ans, wrongs);
+                    } else {
+                        const a0 = randInt(2, 6);
+                        const seq = [a0];
+                        for (let i = 1; i <= 5; i++) seq.push(seq[i - 1] * 2 + i * i);
+                        const ans = seq.pop();
+                        const wrongs = buildNumericDistractors(ans, [-10, -5, -2, 2, 5, 10]);
+                        return formatQuestion(`seq_imp2_${a0}`, `أوجد الحد التالي في المتتالية: ${seq.join(" ، ")} ، (...)؟`, ans, wrongs);
+                    }
+                }
+            }
+
+            // 3) حساب الأعمار والمعادلات
+            if (mode === 3) {
+                if (diff === "easy") {
+                    const price = randInt(12, 45) * 2;
+                    const discount = pickRandom([10, 20, 25, 50]);
+                    const ans = price - (price * discount / 100);
+                    const wrongs = buildNumericDistractors(ans, [-10, -5, 5, 10, 15]);
+                    return formatQuestion(`pct_${price}_${discount}`, `سلعة سعرها ${price} جنيهاً، طُبق عليها خصم ${discount}%، كم سعرها بعد الخصم؟`, ans, wrongs);
+                } else if (diff === "hard") {
+                    const h = randInt(1, 11);
+                    const m = pickRandom([15, 30, 45]);
+                    const hAngle = (h % 12) * 30 + m * 0.5;
+                    const mAngle = m * 6;
+                    let diffAng = Math.abs(hAngle - mAngle);
+                    if (diffAng > 180) diffAng = 360 - diffAng;
+                    const choices = ["7.5", "15", "22.5", "30", "37.5", "45", "52.5", "60", "67.5", "75", "82.5", "90", "97.5", "105", "112.5", "120", "127.5", "135", "142.5", "150", "157.5", "165", "172.5"];
+                    const ansStr = String(diffAng);
+                    const wrongs = pickDistinctValues(ansStr, choices);
+                    return formatQuestion(`clk_${h}_${m}`, `كم تبلغ الزاوية الصغرى بالدرجات بين عقرب الساعات وعقرب الدقائق عندما تكون الساعة ${h}:${m} تماماً؟`, `${ansStr}°`, wrongs.map(w => `${w}°`));
+                } else {
+                    // معادلات ديوفانتية: x+y = S, x^2 - y^2 = D => أوجد x*y
+                    const y = randInt(3, 9);
+                    const x = randInt(y + 2, y + 11);
+                    const S = x + y;
+                    const D = x * x - y * y;
+                    const ans = x * y;
+                    const wrongs = buildNumericDistractors(ans, [-12, -8, -4, 4, 8, 12]);
+                    return formatQuestion(`dio_${x}_${y}`, `إذا كان (س + ص = ${S}) و (س² - ص² = ${D})، فما قيمة حاصل ضرب (س × ص)؟`, ans, wrongs);
+                }
+            }
+
+            // 4) مستوى مستحيل: بواقي القسمة العملاقة أو الآحاد أو الاحتمالات أو النظام الثنائي
+            if (diff === "impossible") {
+                const impType = randInt(1, 4);
+
+                if (impType === 1) {
+                    const base = pickRandom([3, 5, 7, 9, 11, 13]);
+                    const mod = pickRandom([5, 7, 11, 13].filter(m => m !== base));
+                    const exp = randInt(2023, 2099);
+                    const ans = modPow(base, exp, mod);
+                    const pool = Array.from({ length: mod }, (_, i) => i);
+                    const wrongs = pickDistinctValues(ans, pool);
+                    return formatQuestion(`mod_${base}_${exp}_${mod}`, `سؤال مستحيل بدون آلة حاسبة: ما هو باقي قسمة (${base}^${exp}) على العدد (${mod})؟`, ans, wrongs);
+                }
+
+                if (impType === 2) {
+                    const a = pickRandom([2, 3, 7, 8]);
+                    const b = pickRandom([2, 3, 7, 8, 9]);
+                    const e1 = randInt(41, 199);
+                    const e2 = randInt(41, 199);
+                    const ans = (modPow(a, e1, 10) + modPow(b, e2, 10)) % 10;
+                    const wrongs = pickDistinctValues(ans, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+                    return formatQuestion(`unit_${a}_${e1}_${b}_${e2}`, `ما هو رقم خانة الآحاد (أول رقم من اليمين) في ناتج: (${a}^${e1} + ${b}^${e2})؟`, ans, wrongs);
+                }
+
+                if (impType === 3) {
+                    const r = randInt(3, 7);
+                    const b = randInt(3, 7);
+                    const N = r + b;
+                    const numRaw = 2 * r * b;
+                    const denRaw = N * (N - 1);
+                    const g = gcd(numRaw, denRaw);
+                    const ans = `${numRaw / g} / ${denRaw / g}`;
+                    const fakeSet = new Set([ans]);
+                    const wrongs = [];
+                    for (let k = 1; k <= 12 && wrongs.length < 3; k++) {
+                        const fn = Math.max(1, (numRaw / g) + pickRandom([-3, -2, -1, 1, 2, 3]));
+                        const fd = denRaw / g;
+                        if (fn < fd) {
+                            const gg = gcd(fn, fd);
+                            const fStr = `${fn / gg} / ${fd / gg}`;
+                            if (!fakeSet.has(fStr)) {
+                                fakeSet.add(fStr);
+                                wrongs.push(fStr);
+                            }
+                        }
+                    }
+                    while (wrongs.length < 3) {
+                        const fStr = `${wrongs.length + 1} / ${denRaw / g + 1}`;
+                        if (!fakeSet.has(fStr)) { fakeSet.add(fStr); wrongs.push(fStr); }
+                    }
+                    return formatQuestion(`prob_${r}_${b}`, `صندوق فيه ${r} كرات حمراء و ${b} كرات زرقاء. إذا سُحبت كرتان معاً عشوائياً، ما احتمال أن تكونا مختلفتي اللون؟`, ans, wrongs);
+                }
+
+                const n = randInt(8, 12);
+                const k = randInt(3, 4);
+                const ans = nCr(n, k);
+                const wrongs = buildNumericDistractors(ans, [-20, -12, -6, 6, 12, 24]);
+                return formatQuestion(`ncr_${n}_${k}`, `بكم طريقة مختلفة يمكنك اختيار فريق من ${k} أشخاص من بين ${n} متسابقاً؟`, ans, wrongs);
+            }
+
+            // 5) ألغاز سرعة / أرجل / ثنائي
+            const num = randInt(19, 63);
+            const bin = num.toString(2);
+            const wrongs = buildNumericDistractors(num, [-8, -4, -2, 2, 4, 8]);
+            return formatQuestion(`bin_${num}`, `في لغة الحاسوب، ما هي القيمة العشرية للعدد الثنائي التالي: ${bin} ؟`, num, wrongs);
+        }
+
+        // --- مولد قسم: تحدي كرة القدم ---
+        function generateFootballQuestion(diff) {
+            const mode = randInt(1, 4);
+
+            if (mode === 1) {
+                const list = curatedDB.football[diff];
+                const idx = randInt(0, list.length - 1);
+                const item = list[idx];
+                return formatQuestion(`cur_fb_${diff}_${idx}`, item.q, item.options[item.answer], item.options.filter((_, i) => i !== item.answer));
+            }
+
+            // كأس العالم
+            if (mode === 2) {
+                const list = worldCupsDB.filter(w => w[5] === diff);
+                const wc = pickRandom(list.length ? list : worldCupsDB);
+                const allTeams = ["البرازيل", "ألمانيا", "ألمانيا الغربية", "إيطاليا", "الأرجنتين", "فرنسا", "إسبانيا", "الأوروغواي", "إنجلترا", "هولندا", "كرواتيا", "السويد", "المجر", "تشيكوسلوفاكيا"];
+
+                if (diff === "impossible") {
+                    const askScore = randInt(0, 1) === 0;
+                    if (askScore) {
+                        const wrongs = pickDistinctValues(wc[4], ["1-0", "2-0", "2-1", "3-0", "3-1", "3-2", "4-1", "4-2", "5-2"]);
+                        return formatQuestion(`wc_sc_${wc[0]}`, `ما هي النتيجة التي انتهى بها نهائي كأس العالم ${wc[0]} بين (${wc[2]}) و(${wc[3]})؟`, wc[4], wrongs);
+                    } else {
+                        const wrongs = pickDistinctValues(wc[3], allTeams);
+                        return formatQuestion(`wc_ru_${wc[0]}`, `من كان المنتخب (الوصيف) الخاسر في نهائي كأس العالم ${wc[0]} الذي استضافته (${wc[1]})؟`, wc[3], wrongs);
+                    }
+                } else {
+                    const askHost = randInt(0, 1) === 0 && diff === "hard";
+                    if (askHost) {
+                        const wrongs = pickDistinctValues(wc[1], worldCupsDB.map(x => x[1]));
+                        return formatQuestion(`wc_h_${wc[0]}`, `أي دولة استضافت بطولة كأس العالم لكرة القدم عام ${wc[0]}؟`, wc[1], wrongs);
+                    } else {
+                        const wrongs = pickDistinctValues(wc[2], ["البرازيل", "ألمانيا", "ألمانيا الغربية", "إيطاليا", "الأرجنتين", "فرنسا", "إسبانيا", "الأوروغواي", "إنجلترا"]);
+                        return formatQuestion(`wc_w_${wc[0]}`, `أي منتخب تُوّج بطلاً لكأس العالم لكرة القدم عام ${wc[0]}؟`, wc[2], wrongs);
+                    }
+                }
+            }
+
+            // الكرة الذهبية
+            if (mode === 3) {
+                const list = ballonDorDB.filter(b => b[2] === diff);
+                const b = pickRandom(list.length ? list : ballonDorDB);
+                const wrongs = pickDistinctValues(b[1], ballonDorDB.map(x => x[1]));
+                return formatQuestion(`bd_${b[0]}`, `من هو اللاعب الذي فاز بجائزة الكرة الذهبية (البالون دور) لعام ${b[0]}؟`, b[1], wrongs);
+            }
+
+            // دوري أبطال أوروبا
+            const list = uclDB.filter(u => u[3] === diff);
+            const u = pickRandom(list.length ? list : uclDB);
+            const clubs = uclDB.flatMap(x => [x[1], x[2]]);
+            if (diff === "impossible") {
+                const wrongs = pickDistinctValues(u[2], clubs);
+                return formatQuestion(`ucl_ru_${u[0]}`, `من كان (الوصيف) الذي خسر نهائي دوري أبطال أوروبا عام ${u[0]} أمام (${u[1]})؟`, u[2], wrongs);
+            } else {
+                const wrongs = pickDistinctValues(u[1], clubs);
+                return formatQuestion(`ucl_w_${u[0]}`, `أي نادٍ تُوّج بلقب دوري أبطال أوروبا عام ${u[0]}؟`, u[1], wrongs);
+            }
+        }
+
+        // --- مولد قسم: معلومات دينية وتاريخية ---
+        function generateReligiousQuestion(diff) {
+            const mode = randInt(1, 3);
+
+            if (mode === 1) {
+                const list = curatedDB.religious[diff];
+                const idx = randInt(0, list.length - 1);
+                const item = list[idx];
+                return formatQuestion(`cur_rel_${diff}_${idx}`, item.q, item.options[item.answer], item.options.filter((_, i) => i !== item.answer));
+            }
+
+            // مقارنات السور القرآنية (مئات الآلاف من التوليفات الصحيحة)
+            if (mode === 2) {
+                const minGap = diff === "easy" ? 45 : (diff === "hard" ? 12 : 1);
+                const shuffled = shuffleArray(surahsDB);
+                const picked = [shuffled[0]];
+                for (let i = 1; i < shuffled.length && picked.length < 4; i++) {
+                    const ok = picked.every(p => Math.abs(p[2] - shuffled[i][2]) >= minGap);
+                    if (ok) picked.push(shuffled[i]);
+                }
+
+                if (picked.length === 4) {
+                    const sorted = [...picked].sort((a, b) => b[2] - a[2]);
+                    const askLongest = randInt(0, 1) === 0;
+                    const winner = askLongest ? sorted[0] : sorted[3];
+                    const wrongs = picked.filter(p => p[0] !== winner[0]).map(p => `سورة ${p[0]}`);
+                    const idKey = picked.map(p => p[1]).sort().join("_");
+                    const qText = askLongest
+                        ? "أي من السور القرآنية التالية هي الأطول من حيث عدد الآيات؟"
+                        : "أي من السور القرآنية التالية هي الأقصر من حيث عدد الآيات؟";
+                    return formatQuestion(`sur_cmp_${askLongest}_${idKey}`, qText, `سورة ${winner[0]}`, wrongs);
+                }
+            }
+
+            // أسئلة دقيقة عن ترتيب السورة أو عدد آياتها أو مكيتها/مدنيتها
+            const s = pickRandom(surahsDB);
+            if (diff === "easy") {
+                const madani = surahsDB.filter(x => x[3] === "مدنية");
+                const makki = surahsDB.filter(x => x[3] === "مكية");
+                const pickMadani = randInt(0, 1) === 0;
+                const target = pickRandom(pickMadani ? madani : makki);
+                const otherPool = (pickMadani ? makki : madani).map(x => `سورة ${x[0]}`);
+                const wrongs = pickDistinctValues(`سورة ${target[0]}`, otherPool);
+                return formatQuestion(`sur_type_${target[1]}`, `أي من السور القرآنية التالية تُصنف كسورة (${pickMadani ? "مدنية" : "مكية"})؟`, `سورة ${target[0]}`, wrongs);
+            } else if (diff === "hard") {
+                const wrongs = buildNumericDistractors(s[1], [-6, -4, -2, -1, 1, 2, 4, 6].filter(d => s[1] + d >= 1 && s[1] + d <= 114));
+                return formatQuestion(`sur_ord_${s[1]}`, `ما هو رقم ترتيب (سورة ${s[0]}) في المصحف الشريف؟`, s[1], wrongs);
+            } else {
+                const wrongs = buildNumericDistractors(s[2], [-7, -5, -3, -1, 1, 3, 5, 7]);
+                return formatQuestion(`sur_ver_${s[1]}`, `تحدٍ صعب جداً: كم عدد آيات (سورة ${s[0]}) وفق رواية حفص عن عاصم؟`, s[2], wrongs);
+            }
+        }
+
+        // =========================================================================
+        // 4. نظام عدم التكرار عبر localStorage (حتى مع التحديث Refresh)
+        // =========================================================================
+        const categoryInfo = {
+            general: { title: "معلومات عامة وثقافة", generator: generateGeneralQuestion },
+            riddles: { title: "ألغاز وذكاء", generator: generateRiddleQuestion },
+            football: { title: "تحدي كرة القدم", generator: generateFootballQuestion },
+            religious: { title: "معلومات دينية وتاريخية", generator: generateReligiousQuestion }
+        };
+
+        let selectedDifficulty = "hard";
+        let currentCategoryKey = "";
+        let currentQuestions = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let timeLeft = 15;
+        let timerInterval = null;
+        let nextQuestionTimeout = null;
+        let isAnswered = false;
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        const letters = ["أ", "ب", "ج", "د"];
+        const SEEN_STORAGE_KEY = "challenge_minds_seen_ids_v3";
+
+        function getSeenIds() {
+            try {
+                const raw = localStorage.getItem(SEEN_STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) return parsed;
+                }
+            } catch (e) {}
+            return [];
+        }
+
+        function saveSeenIds(idsArray) {
+            try {
+                // الاحتفاظ بآخر 1200 سؤال لضمان عدم التكرار وسرعة الذاكرة
+                const trimmed = idsArray.slice(-1200);
+                localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify(trimmed));
+            } catch (e) {}
+        }
+
+        function updatePlayedCounter() {
+            const seen = getSeenIds();
+            const el = document.getElementById("played-counter");
+            if (el) el.textContent = `📊 أسئلة لعبتها بدون تكرار: ${seen.length}`;
+        }
+
+        function resetHistory() {
+            try { localStorage.removeItem(SEEN_STORAGE_KEY); } catch (e) {}
+            updatePlayedCounter();
+            showToast("تم تصفير سجل الأسئلة بنجاح!");
+        }
+
+        function generateUniqueBatch(categoryKey, difficulty, count = 10) {
+            const genFn = categoryInfo[categoryKey].generator;
+            const seenList = getSeenIds();
+            const seenSet = new Set(seenList);
+            const roundSet = new Set();
+            const batch = [];
+
+            let attempts = 0;
+            while (batch.length < count && attempts < 450) {
+                attempts++;
+                const qObj = genFn(difficulty);
+                if (!roundSet.has(qObj.id) && !seenSet.has(qObj.id)) {
+                    roundSet.add(qObj.id);
+                    seenSet.add(qObj.id);
+                    seenList.push(qObj.id);
+                    batch.push(qObj);
+                }
+            }
+
+            // إذا استهلك المستخدم معظم التوليفات في هذا المستوى، أعد السحب بدون تكرار داخل نفس الجولة
+            let fallbackAttempts = 0;
+            while (batch.length < count && fallbackAttempts < 200) {
+                fallbackAttempts++;
+                const qObj = genFn(difficulty);
+                if (!roundSet.has(qObj.id)) {
+                    roundSet.add(qObj.id);
+                    batch.push(qObj);
+                }
+            }
+
+            saveSeenIds(seenList);
+            return batch;
+        }
+
+        // =========================================================================
+        // 5. التحكم بالواجهة والصعوبة
+        // =========================================================================
+        const homeScreen = document.getElementById("home-screen");
+        const quizScreen = document.getElementById("quiz-screen");
+        const resultScreen = document.getElementById("result-screen");
+        const bottomAdSlot = document.getElementById("bottom-ad-slot");
+
+        const diffHints = {
+            easy: { text: "أسئلة خفيفة وممتعة للبدء السريع", color: "#6ee7b7", badge: "🟢 سهل" },
+            hard: { text: "للمثقفين والأذكياء — تحدٍ قوي ومتوازن", color: "#fcd34d", badge: "🟠 صعب" },
+            impossible: { text: "تحذير: أسئلة مستحيلة حرفياً للأساطير فقط!", color: "#fca5a5", badge: "🔴 صعب جداً" }
+        };
+
+        window.addEventListener("DOMContentLoaded", updatePlayedCounter);
+
+        function setDifficulty(diff) {
+            selectedDifficulty = diff;
+            document.querySelectorAll(".diff-btn").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.diff === diff);
+            });
+            const hintEl = document.getElementById("diff-hint");
+            hintEl.textContent = diffHints[diff].text;
+            hintEl.style.color = diffHints[diff].color;
+        }
+
+        function startQuiz(categoryKey) {
+            currentCategoryKey = categoryKey;
+            currentQuestions = generateUniqueBatch(categoryKey, selectedDifficulty, 10);
+            currentQuestionIndex = 0;
+            score = 0;
+
+            homeScreen.classList.add("hidden");
+            resultScreen.classList.add("hidden");
+            bottomAdSlot.classList.add("hidden");
+            quizScreen.classList.remove("hidden");
+
+            document.getElementById("current-category-name").textContent = categoryInfo[categoryKey].title;
+            const badge = document.getElementById("quiz-diff-badge");
+            badge.textContent = diffHints[selectedDifficulty].badge;
+            badge.className = `diff-indicator ${selectedDifficulty}`;
+
+            loadQuestion();
+        }
+
+        function replayCurrentCategory() {
+            if (currentCategoryKey) {
+                startQuiz(currentCategoryKey);
+            } else {
+                goHome();
+            }
+        }
+
+        function goHome() {
+            clearTimers();
+            updatePlayedCounter();
+            quizScreen.classList.add("hidden");
+            resultScreen.classList.add("hidden");
+            bottomAdSlot.classList.add("hidden");
+            homeScreen.classList.remove("hidden");
+        }
+
+        function clearTimers() {
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+            if (nextQuestionTimeout) { clearTimeout(nextQuestionTimeout); nextQuestionTimeout = null; }
+        }
+
+        // =========================================================================
+        // 6. منطق اللعب والمؤقت (15 ثانية)
+        // =========================================================================
+        function loadQuestion() {
+            clearTimers();
+            isAnswered = false;
+            document.getElementById("status-msg").textContent = "";
+
+            const qObj = currentQuestions[currentQuestionIndex];
+            document.getElementById("question-counter").textContent = `السؤال ${currentQuestionIndex + 1} من 10`;
+            document.getElementById("score-counter").textContent = `⭐ ${score}`;
+            document.getElementById("question-text").textContent = qObj.q;
+
+            const container = document.getElementById("options-container");
+            container.innerHTML = "";
+            qObj.options.forEach((optText, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "option-btn";
+                btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+                btn.onclick = () => selectAnswer(idx, btn);
+                container.appendChild(btn);
+            });
+
+            startTimer();
+        }
+
+        function startTimer() {
+            timeLeft = 15;
+            const progressBarEl = document.getElementById("progress-bar");
+            const timerTextEl = document.getElementById("timer-text");
+
+            updateTimerUI();
+            progressBarEl.style.transition = "none";
+            progressBarEl.style.width = "100%";
+            progressBarEl.classList.remove("warning", "danger");
+            timerTextEl.classList.remove("danger");
+
+            void progressBarEl.offsetWidth;
+            progressBarEl.style.transition = "width 1s linear, background 0.3s ease";
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateTimerUI();
+                if (timeLeft > 0 && timeLeft <= 3) playTone("tick");
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    handleTimeout();
+                }
+            }, 1000);
+        }
+
+        function updateTimerUI() {
+            const progressBarEl = document.getElementById("progress-bar");
+            const timerTextEl = document.getElementById("timer-text");
+            timerTextEl.textContent = `${timeLeft} ثانية`;
+            progressBarEl.style.width = `${(timeLeft / 15) * 100}%`;
+
+            if (timeLeft <= 5) {
+                progressBarEl.classList.remove("warning");
+                progressBarEl.classList.add("danger");
+                timerTextEl.classList.add("danger");
+            } else if (timeLeft <= 9) {
+                progressBarEl.classList.add("warning");
+            }
+        }
+
+        function selectAnswer(selectedIndex, selectedBtn) {
+            if (isAnswered) return;
+            isAnswered = true;
+            clearInterval(timerInterval);
+
+            const correctIndex = currentQuestions[currentQuestionIndex].answer;
+            const allButtons = document.getElementById("options-container").querySelectorAll(".option-btn");
+            const statusMsgEl = document.getElementById("status-msg");
+
+            allButtons.forEach(btn => btn.disabled = true);
+
+            if (selectedIndex === correctIndex) {
+                selectedBtn.classList.add("correct");
+                score++;
+                document.getElementById("score-counter").textContent = `⭐ ${score}`;
+                statusMsgEl.style.color = "#34d399";
+                statusMsgEl.textContent = "✔ إجابة صحيحة!";
+                playTone("correct");
+            } else {
+                selectedBtn.classList.add("wrong");
+                allButtons[correctIndex].classList.add("correct");
+                statusMsgEl.style.color = "#f87171";
+                statusMsgEl.textContent = "✖ إجابة خاطئة!";
+                playTone("wrong");
+            }
+
+            scheduleNextQuestion();
+        }
+
+        function handleTimeout() {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const correctIndex = currentQuestions[currentQuestionIndex].answer;
+            const allButtons = document.getElementById("options-container").querySelectorAll(".option-btn");
+            const statusMsgEl = document.getElementById("status-msg");
+
+            allButtons.forEach(btn => btn.disabled = true);
+            allButtons[correctIndex].classList.add("correct");
+            statusMsgEl.style.color = "#fbbf24";
+            statusMsgEl.textContent = "⏰ انتهى الوقت!";
+            playTone("wrong");
+
+            scheduleNextQuestion();
+        }
+
+        function scheduleNextQuestion() {
+            nextQuestionTimeout = setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < currentQuestions.length) {
+                    loadQuestion();
+                } else {
+                    showResults();
+                }
+            }, 1300);
+        }
+
+        // =========================================================================
+        // 7. النتيجة والمشاركة والصوت
+        // =========================================================================
+        function getBadge(finalScore) {
+            if (selectedDifficulty === "impossible" && finalScore >= 8) {
+                return { emoji: "👽", title: "عقل خارق لا يُهزم!", desc: "تحقيق هذه النتيجة في المستوى المستحيل إنجاز نادر جداً!" };
+            }
+            if (finalScore === 10) return { emoji: "👑", title: "أسطورة العقول!", desc: "علامة كاملة! ذكاؤك وثقافتك في القمة." };
+            if (finalScore >= 8) return { emoji: "🏆", title: "عبقري محترف!", desc: "نتيجة مذهلة تثبت سعة اطلاعك وسرعة بديهتك." };
+            if (finalScore >= 6) return { emoji: "🌟", title: "منافس قوي!", desc: "أداء رائع جداً! جرب جولة جديدة بأسئلة مختلفة." };
+            if (finalScore >= 4) return { emoji: "💪", title: "محارب لا يستسلم!", desc: "نتيجة طيبة، ومع التحدي المستمر ستصل للقمة." };
+            return { emoji: "🌱", title: "بداية رحلة المعرفة!", desc: "كل سؤال جديد يضيف لرصيدك المعرفي. حاول مجدداً!" };
+        }
+
+        function showResults() {
+            clearTimers();
+            updatePlayedCounter();
+            quizScreen.classList.add("hidden");
+            resultScreen.classList.remove("hidden");
+            bottomAdSlot.classList.remove("hidden");
+
+            const badge = getBadge(score);
+            document.getElementById("result-emoji").textContent = badge.emoji;
+            document.getElementById("result-title").textContent = badge.title;
+            document.getElementById("result-desc").textContent = badge.desc;
+            document.getElementById("result-category-label").textContent = `${categoryInfo[currentCategoryKey].title} • ${diffHints[selectedDifficulty].badge}`;
+            document.getElementById("final-score").textContent = score;
+        }
+
+        function shareOnWhatsApp() {
+            const catTitle = categoryInfo[currentCategoryKey].title;
+            const diffLabel = diffHints[selectedDifficulty].badge;
+            const badgeTitle = document.getElementById("result-title").textContent;
+            const siteUrl = window.location.href;
+
+            const text = `🧠 تحدي العقول!\nحققت ${score} من 10 في قسم (${catTitle}) - مستوى (${diffLabel}) وحصلت على لقب "${badgeTitle}"!\nلو قد التحدي جرب بنفسك:\n${siteUrl}`;
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+            } else {
+                fallbackCopy(text);
+            }
+
+            showToast("تم نسخ النتيجة ورابط الموقع! جاري فتح واتساب...");
+            setTimeout(() => {
+                window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+            }, 350);
+        }
+
+        function fallbackCopy(text) {
+            const ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+
+        function showToast(msg) {
+            const t = document.getElementById("toast");
+            t.textContent = msg;
+            t.classList.add("show");
+            setTimeout(() => t.classList.remove("show"), 3000);
+        }
+
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (!AC) return;
+                    audioCtx = new AC();
+                }
+                if (audioCtx.state === "suspended") audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                const now = audioCtx.currentTime;
+
+                if (type === "correct") {
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.14);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                    osc.start(now); osc.stop(now + 0.24);
+                } else if (type === "wrong") {
+                    osc.type = "triangle";
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(140, now + 0.2);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                    osc.start(now); osc.stop(now + 0.24);
+                } else if (type === "tick") {
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(880, now);
+                    gain.gain.setValueAtTime(0.04, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.start(now); osc.stop(now + 0.06);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById("sound-toggle-btn").textContent = soundEnabled ? "🔊" : "🔇";
+        }
+    </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
